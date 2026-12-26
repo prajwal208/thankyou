@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.vercel
+.wrangler
+.DS_Store
+# generated from /photos by scripts/optimize-photos.mjs
+public/photos
+src/lib/photo-manifest.json

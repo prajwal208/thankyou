@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fdf7ec;
+  --color-cream: #f7ead5;
+  --color-champagne: #e9cf9f;
+  --color-gold: #c2933f;
+  --color-rosegold: #b8736a;
+  --color-blush: #f6dcd6;
+  --color-maroon: #6a1428;
+  --color-wine: #43091a;
+  --color-ink: #55303a;
+
+  --font-display: var(--font-bodoni), "Bodoni MT", Didot, serif;
+  --font-body: var(--font-alegreya), "Gill Sans", Calibri, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ivory);
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-wine);
+  }
+}
+
+@layer components {
+  .section-title {
+    font-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--color-maroon);
+  }
+
+  /* Scalloped awning edge: the section above hangs over the one below. */
+  .scallops {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 29px;
+    background: radial-gradient(
+        circle at 50% 0,
+        var(--scallop) 25px,
+        var(--color-gold) 25.5px 27px,
+        transparent 27.5px
+      )
+      50% 0 / 54px 29px repeat-x;
+  }
+
+  .round-button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    color: var(--color-ivory);
+    background: var(--color-maroon);
+    box-shadow: 0 0 0 1px var(--color-gold), 0 0 0 4px rgb(253 247 236 / 0.85),
+      0 10px 24px rgb(67 9 26 / 0.28);
+    transition: background-color 0.3s, opacity 0.4s, transform 0.4s var(--ease-silk),
+      visibility 0.4s;
+  }
+  .round-button:hover { background: var(--color-wine); transform: translateY(-2px); }
+}
+
+/* ---------- Opening: palace doors part to reveal the first screen ---------- */
+.door {
+  position: absolute;
+  inset-block: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at var(--hinge) 50%, rgb(233 207 159 / 0.16), transparent 60%),
+    var(--color-wine);
+  animation: 1.5s cubic-bezier(0.7, 0, 0.2, 1) 1.25s both;
+}
+.door-left { left: 0; --hinge: 100%; border-right: 1px solid var(--color-gold); animation-name: door-left; }
+.door-right { right: 0; --hinge: 0%; border-left: 1px solid var(--color-gold); animation-name: door-right; }
+.door::after {
+  content: "";
+  position: absolute;
+  inset: clamp(14px, 2.5vw, 34px);
+  border: 1px solid rgb(194 147 63 / 0.55);
+  outline: 1px solid rgb(194 147 63 / 0.25);
+  outline-offset: -8px;
+}
+.opening { animation: opening-gone 0s 2.8s both; }
+.monogram { animation: monogram 1.45s var(--ease-silk) both; }
+@keyframes door-left { to { transform: translateX(-101%); } }
+@keyframes door-right { to { transform: translateX(101%); } }
+@keyframes opening-gone { to { visibility: hidden; } }
+@keyframes monogram {
+  0% { opacity: 0; transform: scale(0.86); }
+  45%, 72% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+/* ---------- Hero entrance (CSS only, so it never waits for JavaScript) ---------- */
+.rise { animation: rise 1.2s var(--ease-silk) both; animation-delay: calc(1.75s + var(--d, 0s)); }
+.line { display: block; overflow: clip; overflow-clip-margin: 0.1em; padding-block: 0.06em 0.16em; margin-bottom: -0.22em; }
+.line > span { display: block; animation: line-up 1.3s var(--ease-silk) both; animation-delay: calc(1.7s + var(--d, 0s)); }
+.arch-in { animation: arch-in 1.9s var(--ease-silk) 1.45s both; }
+.arch-trace { stroke-dasharray: 1; animation: trace 2.6s ease-in-out 1.7s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes line-up { from { transform: translateY(115%) rotate(2deg); } }
+@keyframes arch-in { from { opacity: 0; transform: scale(1.09); } }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Continuous, slow ornament ---------- */
+.sway { transform-origin: 50% 0; animation: sway var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate; }
+.spin { animation: spin var(--t, 160s) linear infinite; }
+.drift { animation: drift 7s ease-in-out infinite alternate; }
+.bob { animation: bob 2.6s ease-in-out infinite; }
+.glow { animation: glow 9s ease-in-out infinite alternate; }
+.twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.4s ease-in-out var(--d, 0s) infinite; }
+.equalizer > i { animation: equalizer 1s ease-in-out infinite alternate; transform-origin: bottom; }
+.equalizer > i:nth-child(2) { animation-delay: -0.45s; }
+.equalizer > i:nth-child(3) { animation-delay: -0.8s; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes spin { to { transform: rotate(var(--to, 360deg)); } }
+@keyframes drift { from { transform: translateY(-7px) rotate(-3deg); } to { transform: translateY(7px) rotate(3deg); } }
+@keyframes bob { 50% { transform: translateY(9px); } }
+@keyframes glow { from { opacity: 0.65; transform: scale(0.96); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes equalizer { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+
+/* ---------- Lightbox ---------- */
+.lightbox { max-width: none; max-height: none; width: 100vw; height: 100dvh; background: transparent; }
+.lightbox::backdrop { background: rgb(35 4 13 / 0.94); }
+.lightbox[open], .lightbox[open]::backdrop { animation: fade 0.35s ease both; }
+@keyframes fade { from { opacity: 0; } }
+html:has(.lightbox[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .opening { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .twinkle { animation: none !important; }
+}
