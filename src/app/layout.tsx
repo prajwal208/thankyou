@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${bodoni.variable} ${alegreya.variable}`} data-scroll-behavior="smooth">
       <body>
         <noscript>
-          <style>{`[style*="opacity:0"],[style*="translateY"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[style*="opacity:0"],[style*="translateY"]{opacity:1!important;transform:none!important}.palace-doors{display:none}`}</style>
         </noscript>
         {children}
       </body>

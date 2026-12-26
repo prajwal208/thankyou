@@ -90,6 +90,34 @@ export function Parallax({
   );
 }
 
+/** Palace doors that cover their section, then part once it scrolls into view. */
+export function PalaceDoors({ children }: { children: React.ReactNode }) {
+  const swing = { duration: 1.35, ease: [0.7, 0, 0.2, 1] } as const;
+  return (
+    <m.div
+      className="palace-doors pointer-events-none absolute inset-0 z-20 overflow-hidden"
+      aria-hidden="true"
+      initial="closed"
+      whileInView="open"
+      viewport={{ once: true, margin: "0px 0px -45% 0px" }}
+    >
+      {(["left", "right"] as const).map((side) => (
+        <m.div
+          key={side}
+          className={`door door-${side}`}
+          variants={{ closed: { x: "0%" }, open: { x: side === "left" ? "-101%" : "101%" } }}
+          transition={swing}
+        >
+          {/* Each door carries half of the ornament, centred on the seam. */}
+          <div className={`absolute top-[min(38svh,24rem)] z-10 -translate-y-1/2 ${side === "left" ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"}`}>
+            {children}
+          </div>
+        </m.div>
+      ))}
+    </m.div>
+  );
+}
+
 /** Opens like a flower as the section scrolls through the screen. */
 export function Bloom({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);

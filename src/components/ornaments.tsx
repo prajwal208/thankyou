@@ -102,6 +102,28 @@ export function OrnamentDefs() {
             </g>
           ))}
         </symbol>
+
+        <g id="mandala-petal">
+          <path d={PETAL} />
+          <path d={PETAL} transform="translate(0 -5) scale(0.55 0.68)" strokeOpacity="0.6" />
+          <circle cy="-54" r="2" fill="currentColor" stroke="none" />
+        </g>
+        <symbol id="mandala" viewBox="-250 -250 500 500" fill="none" stroke="currentColor">
+          {[
+            { n: 8, y: -22, s: 1.05 },
+            { n: 16, y: -70, s: 1.1 },
+            { n: 24, y: -122, s: 1.05 },
+            { n: 32, y: -176, s: 1.1 },
+          ].map((row, i) => (
+            <g key={row.n}>
+              <circle r={-row.y} />
+              <circle r={-row.y - 5} strokeOpacity="0.5" />
+              {ring(row.n, 0, i / 2).map((p) => (
+                <use key={p.turn} href="#mandala-petal" transform={`rotate(${p.turn}) translate(0 ${row.y}) scale(${row.s})`} />
+              ))}
+            </g>
+          ))}
+        </symbol>
       </defs>
     </svg>
   );
@@ -178,28 +200,11 @@ export function GarlandString({ blossoms, className, style }: { blossoms: number
   );
 }
 
-/** Fine-line mandala, drawn from a few rotated petals. */
+/** Fine-line mandala in the current text colour. */
 export function Mandala({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg className={className} style={style} viewBox="-250 -250 500 500" fill="none" stroke="currentColor" aria-hidden="true">
-      {[
-        { n: 8, y: -22, s: 1.05 },
-        { n: 16, y: -70, s: 1.1 },
-        { n: 24, y: -122, s: 1.05 },
-        { n: 32, y: -176, s: 1.1 },
-      ].map((row, i) => (
-        <g key={row.n} strokeWidth={1}>
-          <circle r={-row.y} />
-          <circle r={-row.y - 5} strokeOpacity="0.5" />
-          {ring(row.n, 0, i / 2).map((p) => (
-            <g key={p.turn} transform={`rotate(${p.turn}) translate(0 ${row.y}) scale(${row.s})`}>
-              <path d={PETAL} />
-              <path d={PETAL} transform="translate(0 -5) scale(0.55 0.68)" strokeOpacity="0.6" />
-              <circle cy="-54" r="2" fill="currentColor" stroke="none" />
-            </g>
-          ))}
-        </g>
-      ))}
+    <svg className={className} style={style} viewBox="-250 -250 500 500" aria-hidden="true">
+      <use href="#mandala" x="-250" y="-250" width="500" height="500" />
     </svg>
   );
 }

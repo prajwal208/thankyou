@@ -3,7 +3,7 @@ import { closingPhoto, heroPhoto, messagePhoto, wedding } from "@/content";
 import { ArchPortrait } from "./arch-portrait";
 import { Gallery } from "./gallery";
 import { GoldenHeart } from "./golden-heart";
-import { Bloom, Parallax, Reveal, RevealHeading } from "./motion";
+import { Bloom, PalaceDoors, Parallax, Reveal, RevealHeading } from "./motion";
 import { Bouquet, Flower, GarlandString, LoveSeal, Mandala, WeddingRings } from "./ornaments";
 import { Photo } from "./photo";
 
@@ -98,6 +98,12 @@ export function Message() {
   return (
     <section id="message" className="relative overflow-hidden">
       <div className="absolute inset-0 z-0 bg-linear-to-b from-ivory via-ivory to-blush/70" />
+      <PalaceDoors>
+        <div className="relative grid size-72 place-items-center text-champagne md:size-96">
+          <Mandala className="absolute inset-0 size-full opacity-50" />
+          <Flower kind="lotus" className="relative h-20 w-28" />
+        </div>
+      </PalaceDoors>
       <div className="relative z-10 mx-auto grid max-w-[82rem] items-center gap-x-24 gap-y-20 px-6 py-24 sm:px-10 md:grid-cols-2 lg:py-40">
         <Reveal className="relative mx-auto w-full max-w-[30rem] pb-3 pl-3 md:mx-0">
           <div className="absolute -bottom-3 -left-0 right-7 top-9 border border-gold outline outline-gold/40 outline-offset-[-7px]" aria-hidden="true" />
